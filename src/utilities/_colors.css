@@ -1,0 +1,24 @@
+
+/* Aetherium Color Utilities */
+
+/* Text Colors */
+.text-primary { color: var(--aeth-color-primary); }
+.text-secondary { color: var(--aeth-color-secondary); }
+.text-base { color: var(--aeth-color-text-base); }
+.text-muted { color: var(--aeth-color-text-muted); }
+.text-accent-primary { color: var(--aeth-color-accent-primary); }
+.text-accent-secondary { color: var(--aeth-color-accent-secondary); }
+.text-accent-positive { color: var(--aeth-color-accent-positive); }
+.text-accent-negative { color: var(--aeth-color-accent-negative); }
+.text-accent-warning { color: var(--aeth-color-accent-warning); }
+
+/* Background Colors */
+.bg-primary { background-color: var(--aeth-color-primary); }
+.bg-secondary { background-color: var(--aeth-color-secondary); }
+.bg-base { background-color: var(--aeth-color-text-base); }
+.bg-muted { background-color: var(--aeth-color-text-muted); }
+.bg-accent-primary { background-color: var(--aeth-color-accent-primary); }
+.bg-accent-secondary { background-color: var(--aeth-color-accent-secondary); }
+.bg-accent-positive { background-color: var(--aeth-color-accent-positive); }
+.bg-accent-negative { background-color: var(--aeth-color-accent-negative); }
+.bg-accent-warning { background-color: var(--aeth-color-accent-warning); }

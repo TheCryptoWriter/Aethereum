@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetherium CSS & Quantum.js Showcase</title>
+    <link rel="stylesheet" href="src/dist/aetherium.css">
+    <script src="packages/runtime/dist/index.umd.js" defer></script>
+</head>
+<body class="bg-primary text-base">
+
+    <div q-data="{ mobileMenuOpen: false }">
+        <header class="container mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-accent-primary">Aetherium</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="nav__link">Home</a>
+                <a href="showcase.html" class="nav__link">Showcase</a>
+                <a href="#" class="nav__link">Docs</a>
+            </nav>
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden btn btn--outline">Menu</button>
+        </header>
+
+        <div q-show="mobileMenuOpen" class="md:hidden">
+            <nav class="container mx-auto p-4 flex flex-col space-y-4">
+                <a href="#" class="nav__link">Home</a>
+                <a href="showcase.html" class="nav__link">Showcase</a>
+                <a href="#" class="nav__link">Docs</a>
+            </nav>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4 mt-16">
+        <section class="text-center">
+            <h2 class="text-5xl font-bold mb-4">Experience the Future of Web Design</h2>
+            <p class="text-lg text-muted mb-8">Aetherium CSS and Quantum.js deliver a radically new, performance-driven workflow.</p>
+            <a href="showcase.html" class="btn btn--primary btn--lg">See the Components</a>
+        </section>
+
+        <section class="mt-32 grid md:grid-cols-3 gap-8">
+            <div class="card">
+                <h3 class="card__header">Modern CSS</h3>
+                <p class="card__body">Leverage the full power of modern CSS with features like Container Queries and the `:has()` selector for truly modular components.</p>
+            </div>
+            <div class="card">
+                <h3 class="card__header">Declarative JS</h3>
+                <p class="card__body">Add powerful interactivity directly to your HTML with Quantum.js. No build step required for simple tasks.</p>
+            </div>
+            <div class="card">
+                <h3 class="card__header">Performance by Default</h3>
+                <p class="card__body">With a signal-based reactivity core and no Virtual DOM, Quantum.js is exceptionally fast and lightweight.</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

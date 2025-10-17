@@ -1,0 +1,63 @@
+
+/* Aetherium Navigation Component */
+
+.nav {
+  display: flex;
+  align-items: center;
+  padding: var(--aeth-space-4) 0;
+  border-bottom: var(--aeth-border-width) solid var(--aeth-color-secondary);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--aeth-space-5);
+}
+
+.nav__item {
+  margin: 0;
+}
+
+.nav__link {
+  color: var(--aeth-color-text-muted);
+  text-decoration: none;
+  font-weight: var(--aeth-font-weight-bold);
+  transition: color var(--aeth-transition-duration) var(--aeth-transition-timing);
+}
+
+.nav__link:hover,
+.nav__link:focus,
+.nav__link[aria-current="page"] {
+  color: var(--aeth-color-text-base);
+}
+
+.nav__link[aria-current="page"] {
+    text-shadow: var(--aeth-shadow-glow-primary);
+}
+
+/* "Skip to main content" link for accessibility */
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: -999;
+}
+
+.skip-to-content:focus {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    background: var(--aeth-color-secondary);
+    color: var(--aeth-color-text-base);
+    padding: var(--aeth-space-4);
+    z-index: 1001;
+    width: auto;
+    height: auto;
+    clip: auto;
+}

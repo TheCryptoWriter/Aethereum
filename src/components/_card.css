@@ -1,0 +1,53 @@
+
+/* Aetherium Card Component */
+
+.card-container {
+  container-type: inline-size;
+  container-name: card-host;
+}
+
+.card {
+  background-color: var(--aeth-color-secondary);
+  border-radius: var(--aeth-border-radius-lg);
+  padding: var(--aeth-space-5);
+  box-shadow: var(--aeth-shadow-md);
+  display: grid;
+  gap: var(--aeth-space-4);
+  overflow: hidden; /* Needed for border-radius on children */
+}
+
+.card__media {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.card__header {
+  font-size: var(--aeth-font-size-lg);
+  font-weight: var(--aeth-font-weight-bold);
+}
+
+.card__body {
+  color: var(--aeth-color-text-muted);
+}
+
+.card__footer {
+  margin-top: var(--aeth-space-2);
+}
+
+/* True Component Responsiveness with Container Queries */
+@container card-host (min-width: 400px) {
+  .card {
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+  }
+}
+
+/* Conditional Styling with :has() */
+.card:has(.card__media) {
+  padding: 0; /* Remove padding for edge-to-edge media */
+}
+
+.card:has(.card__media) .card__content {
+    padding: var(--aeth-space-5);
+}

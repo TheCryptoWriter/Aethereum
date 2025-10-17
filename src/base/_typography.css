@@ -1,0 +1,42 @@
+
+/* Aetherium Typography */
+
+body {
+  font-family: var(--aeth-font-family-base);
+  font-size: var(--aeth-font-size-base);
+  color: var(--aeth-color-text-base);
+  background-color: var(--aeth-color-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--aeth-font-family-heading);
+  font-weight: var(--aeth-font-weight-bold);
+  color: var(--aeth-color-text-base);
+  line-height: 1.2;
+  margin-bottom: var(--aeth-space-4);
+}
+
+h1 { font-size: var(--aeth-font-size-xxxl); }
+h2 { font-size: var(--aeth-font-size-xxl); }
+h3 { font-size: var(--aeth-font-size-xl); }
+h4 { font-size: var(--aeth-font-size-lg); }
+h5 { font-size: var(--aeth-font-size-base); }
+h6 { font-size: var(--aeth-font-size-sm); }
+
+p {
+  margin-bottom: var(--aeth-space-4);
+}
+
+a {
+  color: var(--aeth-color-accent-primary);
+  text-decoration: none;
+  transition: color var(--aeth-transition-duration) var(--aeth-transition-timing);
+}
+
+a:hover, a:focus {
+  color: hsl(var(--aeth-color-accent-primary-hsl), 0.8);
+  text-decoration: underline;
+}
+
+/* Add a google font import for Orbitron and Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@700&display=swap');

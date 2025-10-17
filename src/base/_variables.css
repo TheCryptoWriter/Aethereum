@@ -1,0 +1,65 @@
+
+:root {
+  /* Color Palette (Dark Theme) */
+  --aeth-color-primary-hsl: 220, 15%, 12%; /* Deep Space Blue */
+  --aeth-color-secondary-hsl: 215, 18%, 20%; /* Starlight Gray */
+  --aeth-color-text-base-hsl: 220, 10%, 85%; /* Nebula White */
+  --aeth-color-text-muted-hsl: 220, 8%, 60%; /* Faded Star */
+  --aeth-color-accent-primary-hsl: 190, 100%, 50%; /* Cyan Singularity */
+  --aeth-color-accent-secondary-hsl: 280, 100%, 65%; /* Galactic Purple */
+  --aeth-color-accent-positive-hsl: 140, 80%, 55%; /* Holo Green */
+  --aeth-color-accent-negative-hsl: 0, 90%, 60%; /* Red Alert */
+  --aeth-color-accent-warning-hsl: 45, 100%, 55%; /* Yellow Dwarf */
+
+  /* Converted HSL to Color Values */
+  --aeth-color-primary: hsl(var(--aeth-color-primary-hsl));
+  --aeth-color-secondary: hsl(var(--aeth-color-secondary-hsl));
+  --aeth-color-text-base: hsl(var(--aeth-color-text-base-hsl));
+  --aeth-color-text-muted: hsl(var(--aeth-color-text-muted-hsl));
+  --aeth-color-accent-primary: hsl(var(--aeth-color-accent-primary-hsl));
+  --aeth-color-accent-secondary: hsl(var(--aeth-color-accent-secondary-hsl));
+  --aeth-color-accent-positive: hsl(var(--aeth-color-accent-positive-hsl));
+  --aeth-color-accent-negative: hsl(var(--aeth-color-accent-negative-hsl));
+  --aeth-color-accent-warning: hsl(var(--aeth-color-accent-warning-hsl));
+
+  /* Spacing (Fibonacci sequence for natural scaling) */
+  --aeth-space-1: 0.25rem;  /* 4px */
+  --aeth-space-2: 0.5rem;   /* 8px */
+  --aeth-space-3: 0.75rem;  /* 12px */
+  --aeth-space-4: 1rem;    /* 16px */
+  --aeth-space-5: 1.5rem;  /* 24px */
+  --aeth-space-6: 2.5rem;  /* 40px */
+  --aeth-space-7: 4rem;    /* 64px */
+
+  /* Typography */
+  --aeth-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --aeth-font-family-heading: 'Orbitron', var(--aeth-font-family-base);
+  --aeth-font-weight-light: 300;
+  --aeth-font-weight-normal: 400;
+  --aeth-font-weight-bold: 700;
+
+  /* Fluid Typography using clamp() */
+  --aeth-font-size-sm: clamp(0.8rem, 0.17vw + 0.76rem, 0.92rem);
+  --aeth-font-size-base: clamp(1rem, 0.34vw + 0.91rem, 1.25rem);
+  --aeth-font-size-lg: clamp(1.25rem, 0.61vw + 1.1rem, 1.69rem);
+  --aeth-font-size-xl: clamp(1.56rem, 1vw + 1.31rem, 2.25rem);
+  --aeth-font-size-xxl: clamp(1.95rem, 1.56vw + 1.56rem, 3rem);
+  --aeth-font-size-xxxl: clamp(2.44rem, 2.38vw + 1.81rem, 4rem);
+
+  /* Borders & Radii */
+  --aeth-border-width: 1px;
+  --aeth-border-radius-sm: 0.25rem;
+  --aeth-border-radius-md: 0.5rem;
+  --aeth-border-radius-lg: 1rem;
+
+  /* Transitions */
+  --aeth-transition-duration: 0.2s;
+  --aeth-transition-timing: ease-in-out;
+
+  /* Shadows */
+  --aeth-shadow-sm: 0 1px 2px 0 hsla(var(--aeth-color-primary-hsl), 0.5);
+  --aeth-shadow-md: 0 4px 6px -1px hsla(var(--aeth-color-primary-hsl), 0.6), 0 2px 4px -1px hsla(var(--aeth-color-primary-hsl), 0.5);
+  --aeth-shadow-lg: 0 10px 15px -3px hsla(var(--aeth-color-primary-hsl), 0.6), 0 4px 6px -2px hsla(var(--aeth-color-primary-hsl), 0.5);
+  --aeth-shadow-glow-primary: 0 0 15px 0 hsla(var(--aeth-color-accent-primary-hsl), 0.6);
+  --aeth-shadow-glow-secondary: 0 0 15px 0 hsla(var(--aeth-color-accent-secondary-hsl), 0.6);
+}

@@ -1,0 +1,663 @@
+
+:root {
+  /* Color Palette (Dark Theme) */
+  --aeth-color-primary-hsl: 220, 15%, 12%; /* Deep Space Blue */
+  --aeth-color-secondary-hsl: 215, 18%, 20%; /* Starlight Gray */
+  --aeth-color-text-base-hsl: 220, 10%, 85%; /* Nebula White */
+  --aeth-color-text-muted-hsl: 220, 8%, 60%; /* Faded Star */
+  --aeth-color-accent-primary-hsl: 190, 100%, 50%; /* Cyan Singularity */
+  --aeth-color-accent-secondary-hsl: 280, 100%, 65%; /* Galactic Purple */
+  --aeth-color-accent-positive-hsl: 140, 80%, 55%; /* Holo Green */
+  --aeth-color-accent-negative-hsl: 0, 90%, 60%; /* Red Alert */
+  --aeth-color-accent-warning-hsl: 45, 100%, 55%; /* Yellow Dwarf */
+
+  /* Converted HSL to Color Values */
+  --aeth-color-primary: hsl(var(--aeth-color-primary-hsl));
+  --aeth-color-secondary: hsl(var(--aeth-color-secondary-hsl));
+  --aeth-color-text-base: hsl(var(--aeth-color-text-base-hsl));
+  --aeth-color-text-muted: hsl(var(--aeth-color-text-muted-hsl));
+  --aeth-color-accent-primary: hsl(var(--aeth-color-accent-primary-hsl));
+  --aeth-color-accent-secondary: hsl(var(--aeth-color-accent-secondary-hsl));
+  --aeth-color-accent-positive: hsl(var(--aeth-color-accent-positive-hsl));
+  --aeth-color-accent-negative: hsl(var(--aeth-color-accent-negative-hsl));
+  --aeth-color-accent-warning: hsl(var(--aeth-color-accent-warning-hsl));
+
+  /* Spacing (Fibonacci sequence for natural scaling) */
+  --aeth-space-1: 0.25rem;  /* 4px */
+  --aeth-space-2: 0.5rem;   /* 8px */
+  --aeth-space-3: 0.75rem;  /* 12px */
+  --aeth-space-4: 1rem;    /* 16px */
+  --aeth-space-5: 1.5rem;  /* 24px */
+  --aeth-space-6: 2.5rem;  /* 40px */
+  --aeth-space-7: 4rem;    /* 64px */
+
+  /* Typography */
+  --aeth-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --aeth-font-family-heading: 'Orbitron', var(--aeth-font-family-base);
+  --aeth-font-weight-light: 300;
+  --aeth-font-weight-normal: 400;
+  --aeth-font-weight-bold: 700;
+
+  /* Fluid Typography using clamp() */
+  --aeth-font-size-sm: clamp(0.8rem, 0.17vw + 0.76rem, 0.92rem);
+  --aeth-font-size-base: clamp(1rem, 0.34vw + 0.91rem, 1.25rem);
+  --aeth-font-size-lg: clamp(1.25rem, 0.61vw + 1.1rem, 1.69rem);
+  --aeth-font-size-xl: clamp(1.56rem, 1vw + 1.31rem, 2.25rem);
+  --aeth-font-size-xxl: clamp(1.95rem, 1.56vw + 1.56rem, 3rem);
+  --aeth-font-size-xxxl: clamp(2.44rem, 2.38vw + 1.81rem, 4rem);
+
+  /* Borders & Radii */
+  --aeth-border-width: 1px;
+  --aeth-border-radius-sm: 0.25rem;
+  --aeth-border-radius-md: 0.5rem;
+  --aeth-border-radius-lg: 1rem;
+
+  /* Transitions */
+  --aeth-transition-duration: 0.2s;
+  --aeth-transition-timing: ease-in-out;
+
+  /* Shadows */
+  --aeth-shadow-sm: 0 1px 2px 0 hsla(var(--aeth-color-primary-hsl), 0.5);
+  --aeth-shadow-md: 0 4px 6px -1px hsla(var(--aeth-color-primary-hsl), 0.6), 0 2px 4px -1px hsla(var(--aeth-color-primary-hsl), 0.5);
+  --aeth-shadow-lg: 0 10px 15px -3px hsla(var(--aeth-color-primary-hsl), 0.6), 0 4px 6px -2px hsla(var(--aeth-color-primary-hsl), 0.5);
+  --aeth-shadow-glow-primary: 0 0 15px 0 hsla(var(--aeth-color-accent-primary-hsl), 0.6);
+  --aeth-shadow-glow-secondary: 0 0 15px 0 hsla(var(--aeth-color-accent-secondary-hsl), 0.6);
+}
+
+/* Aetherium CSS Reset */
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Set core root defaults */
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Remove all animations and transitions for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+   scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Aetherium Typography */
+
+body {
+  font-family: var(--aeth-font-family-base);
+  font-size: var(--aeth-font-size-base);
+  color: var(--aeth-color-text-base);
+  background-color: var(--aeth-color-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--aeth-font-family-heading);
+  font-weight: var(--aeth-font-weight-bold);
+  color: var(--aeth-color-text-base);
+  line-height: 1.2;
+  margin-bottom: var(--aeth-space-4);
+}
+
+h1 { font-size: var(--aeth-font-size-xxxl); }
+h2 { font-size: var(--aeth-font-size-xxl); }
+h3 { font-size: var(--aeth-font-size-xl); }
+h4 { font-size: var(--aeth-font-size-lg); }
+h5 { font-size: var(--aeth-font-size-base); }
+h6 { font-size: var(--aeth-font-size-sm); }
+
+p {
+  margin-bottom: var(--aeth-space-4);
+}
+
+a {
+  color: var(--aeth-color-accent-primary);
+  text-decoration: none;
+  transition: color var(--aeth-transition-duration) var(--aeth-transition-timing);
+}
+
+a:hover, a:focus {
+  color: hsl(var(--aeth-color-accent-primary-hsl), 0.8);
+  text-decoration: underline;
+}
+
+/* Add a google font import for Orbitron and Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@700&display=swap');
+
+/* Aetherium Grid Layout Utilities */
+
+.l-grid {
+    display: grid;
+    gap: var(--aeth-space-5);
+}
+
+.l-grid-auto {
+    display: grid;
+    gap: var(--aeth-space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+/* Quantity Query with :has() */
+.l-grid-auto:has(> :nth-last-child(n + 5)) {
+    /* If there are 5 or more items, make the minmax smaller */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.l-grid-auto:has(> :nth-last-child(n + 8)) {
+    /* If there are 8 or more items, make the minmax even smaller */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
+/* Aetherium Spacing Utilities */
+
+.m-0 { margin: 0; }
+.m-1 { margin: var(--aeth-space-1); }
+.m-2 { margin: var(--aeth-space-2); }
+.m-3 { margin: var(--aeth-space-3); }
+.m-4 { margin: var(--aeth-space-4); }
+.m-5 { margin: var(--aeth-space-5); }
+.m-6 { margin: var(--aeth-space-6); }
+.m-7 { margin: var(--aeth-space-7); }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--aeth-space-1); }
+.mt-2 { margin-top: var(--aeth-space-2); }
+.mt-3 { margin-top: var(--aeth-space-3); }
+.mt-4 { margin-top: var(--aeth-space-4); }
+.mt-5 { margin-top: var(--aeth-space-5); }
+.mt-6 { margin-top: var(--aeth-space-6); }
+.mt-7 { margin-top: var(--aeth-space-7); }
+
+.mr-0 { margin-right: 0; }
+.mr-1 { margin-right: var(--aeth-space-1); }
+.mr-2 { margin-right: var(--aeth-space-2); }
+.mr-3 { margin-right: var(--aeth-space-3); }
+.mr-4 { margin-right: var(--aeth-space-4); }
+.mr-5 { margin-right: var(--aeth-space-5); }
+.mr-6 { margin-right: var(--aeth-space-6); }
+.mr-7 { margin-right: var(--aeth-space-7); }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--aeth-space-1); }
+.mb-2 { margin-bottom: var(--aeth-space-2); }
+.mb-3 { margin-bottom: var(--aeth-space-3); }
+.mb-4 { margin-bottom: var(--aeth-space-4); }
+.mb-5 { margin-bottom: var(--aeth-space-5); }
+.mb-6 { margin-bottom: var(--aeth-space-6); }
+.mb-7 { margin-bottom: var(--aeth-space-7); }
+
+.ml-0 { margin-left: 0; }
+.ml-1 { margin-left: var(--aeth-space-1); }
+.ml-2 { margin-left: var(--aeth-space-2); }
+.ml-3 { margin-left: var(--aeth-space-3); }
+.ml-4 { margin-left: var(--aeth-space-4); }
+.ml-5 { margin-left: var(--aeth-space-5); }
+.ml-6 { margin-left: var(--aeth-space-6); }
+.ml-7 { margin-left: var(--aeth-space-7); }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+.p-0 { padding: 0; }
+.p-1 { padding: var(--aeth-space-1); }
+.p-2 { padding: var(--aeth-space-2); }
+.p-3 { padding: var(--aeth-space-3); }
+.p-4 { padding: var(--aeth-space-4); }
+.p-5 { padding: var(--aeth-space-5); }
+.p-6 { padding: var(--aeth-space-6); }
+.p-7 { padding: var(--aeth-space-7); }
+
+.pt-0 { padding-top: 0; }
+.pt-1 { padding-top: var(--aeth-space-1); }
+.pt-2 { padding-top: var(--aeth-space-2); }
+.pt-3 { padding-top: var(--aeth-space-3); }
+.pt-4 { padding-top: var(--aeth-space-4); }
+.pt-5 { padding-top: var(--aeth-space-5); }
+.pt-6 { padding-top: var(--aeth-space-6); }
+.pt-7 { padding-top: var(--aeth-space-7); }
+
+.pr-0 { padding-right: 0; }
+.pr-1 { padding-right: var(--aeth-space-1); }
+.pr-2 { padding-right: var(--aeth-space-2); }
+.pr-3 { padding-right: var(--aeth-space-3); }
+.pr-4 { padding-right: var(--aeth-space-4); }
+.pr-5 { padding-right: var(--aeth-space-5); }
+.pr-6 { padding-right: var(--aeth-space-6); }
+.pr-7 { padding-right: var(--aeth-space-7); }
+
+.pb-0 { padding-bottom: 0; }
+.pb-1 { padding-bottom: var(--aeth-space-1); }
+.pb-2 { padding-bottom: var(--aeth-space-2); }
+.pb-3 { padding-bottom: var(--aeth-space-3); }
+.pb-4 { padding-bottom: var(--aeth-space-4); }
+.pb-5 { padding-bottom: var(--aeth-space-5); }
+.pb-6 { padding-bottom: var(--aeth-space-6); }
+.pb-7 { padding-bottom: var(--aeth-space-7); }
+
+.pl-0 { padding-left: 0; }
+.pl-1 { padding-left: var(--aeth-space-1); }
+.pl-2 { padding-left: var(--aeth-space-2); }
+.pl-3 { padding-left: var(--aeth-space-3); }
+.pl-4 { padding-left: var(--aeth-space-4); }
+.pl-5 { padding-left: var(--aeth-space-5); }
+.pl-6 { padding-left: var(--aeth-space-6); }
+.pl-7 { padding-left: var(--aeth-space-7); }
+
+/* Aetherium Color Utilities */
+
+/* Text Colors */
+.text-primary { color: var(--aeth-color-primary); }
+.text-secondary { color: var(--aeth-color-secondary); }
+.text-base { color: var(--aeth-color-text-base); }
+.text-muted { color: var(--aeth-color-text-muted); }
+.text-accent-primary { color: var(--aeth-color-accent-primary); }
+.text-accent-secondary { color: var(--aeth-color-accent-secondary); }
+.text-accent-positive { color: var(--aeth-color-accent-positive); }
+.text-accent-negative { color: var(--aeth-color-accent-negative); }
+.text-accent-warning { color: var(--aeth-color-accent-warning); }
+
+/* Background Colors */
+.bg-primary { background-color: var(--aeth-color-primary); }
+.bg-secondary { background-color: var(--aeth-color-secondary); }
+.bg-base { background-color: var(--aeth-color-text-base); }
+.bg-muted { background-color: var(--aeth-color-text-muted); }
+.bg-accent-primary { background-color: var(--aeth-color-accent-primary); }
+.bg-accent-secondary { background-color: var(--aeth-color-accent-secondary); }
+.bg-accent-positive { background-color: var(--aeth-color-accent-positive); }
+.bg-accent-negative { background-color: var(--aeth-color-accent-negative); }
+.bg-accent-warning { background-color: var(--aeth-color-accent-warning); }
+
+/* Aetherium Flexbox Utilities */
+
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+
+.flex-row { flex-direction: row; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-col { flex-direction: column; }
+.flex-col-reverse { flex-direction: column-reverse; }
+
+.flex-wrap { flex-wrap: wrap; }
+.flex-wrap-reverse { flex-wrap: wrap-reverse; }
+.flex-nowrap { flex-wrap: nowrap; }
+
+.flex-1 { flex: 1 1 0%; }
+.flex-auto { flex: 1 1 auto; }
+.flex-initial { flex: 0 1 auto; }
+.flex-none { flex: none; }
+
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-center { align-items: center; }
+.items-baseline { align-items: baseline; }
+.items-stretch { align-items: stretch; }
+
+.self-auto { align-self: auto; }
+.self-start { align-self: flex-start; }
+.self-end { align-self: flex-end; }
+.self-center { align-self: center; }
+.self-stretch { align-self: stretch; }
+
+.gap-1 { gap: var(--aeth-space-1); }
+.gap-2 { gap: var(--aeth-space-2); }
+.gap-3 { gap: var(--aeth-space-3); }
+.gap-4 { gap: var(--aeth-space-4); }
+.gap-5 { gap: var(--aeth-space-5); }
+.gap-6 { gap: var(--aeth-space-6); }
+.gap-7 { gap: var(--aeth-space-7); }
+
+/* Aetherium Button Component */
+
+.btn {
+  display: inline-block;
+  padding: var(--aeth-space-3) var(--aeth-space-5);
+  font-family: var(--aeth-font-family-heading);
+  font-weight: var(--aeth-font-weight-bold);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--aeth-color-accent-primary);
+  color: var(--aeth-color-primary);
+  border: var(--aeth-border-width) solid transparent;
+  border-radius: var(--aeth-border-radius-md);
+  transition: all var(--aeth-transition-duration) var(--aeth-transition-timing);
+  min-height: 24px; /* WCAG 2.5.8 Target Size */
+  min-width: 24px; /* WCAG 2.5.8 Target Size */
+}
+
+.btn:hover {
+  background-color: hsl(var(--aeth-color-accent-primary-hsl), 0.8);
+  box-shadow: var(--aeth-shadow-glow-primary);
+}
+
+.btn:focus, .btn:focus-visible {
+  outline: 3px solid var(--aeth-color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: var(--aeth-shadow-glow-primary);
+}
+
+.btn--secondary {
+  background-color: var(--aeth-color-accent-secondary);
+  color: var(--aeth-color-primary);
+}
+
+.btn--secondary:hover {
+  background-color: hsl(var(--aeth-color-accent-secondary-hsl), 0.8);
+  box-shadow: var(--aeth-shadow-glow-secondary);
+}
+
+.btn--secondary:focus, .btn--secondary:focus-visible {
+  outline-color: var(--aeth-color-accent-secondary);
+  box-shadow: var(--aeth-shadow-glow-secondary);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--aeth-color-accent-primary);
+  color: var(--aeth-color-accent-primary);
+}
+
+.btn--outline:hover {
+  background-color: var(--aeth-color-accent-primary);
+  color: var(--aeth-color-primary);
+}
+
+/* Aetherium Card Component */
+
+.card-container {
+  container-type: inline-size;
+  container-name: card-host;
+}
+
+.card {
+  background-color: var(--aeth-color-secondary);
+  border-radius: var(--aeth-border-radius-lg);
+  padding: var(--aeth-space-5);
+  box-shadow: var(--aeth-shadow-md);
+  display: grid;
+  gap: var(--aeth-space-4);
+  overflow: hidden; /* Needed for border-radius on children */
+}
+
+.card__media {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.card__header {
+  font-size: var(--aeth-font-size-lg);
+  font-weight: var(--aeth-font-weight-bold);
+}
+
+.card__body {
+  color: var(--aeth-color-text-muted);
+}
+
+.card__footer {
+  margin-top: var(--aeth-space-2);
+}
+
+/* True Component Responsiveness with Container Queries */
+@container card-host (min-width: 400px) {
+  .card {
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+  }
+}
+
+/* Conditional Styling with :has() */
+.card:has(.card__media) {
+  padding: 0; /* Remove padding for edge-to-edge media */
+}
+
+.card:has(.card__media) .card__content {
+    padding: var(--aeth-space-5);
+}
+
+/* Aetherium Form Components */
+
+.form__group {
+  margin-bottom: var(--aeth-space-4);
+  padding: var(--aeth-space-2);
+  border-left: 3px solid transparent;
+  transition: all var(--aeth-transition-duration) var(--aeth-transition-timing);
+}
+
+.form__label {
+  display: block;
+  margin-bottom: var(--aeth-space-2);
+  font-weight: var(--aeth-font-weight-bold);
+  color: var(--aeth-color-text-muted);
+}
+
+.form__input {
+  display: block;
+  width: 100%;
+  padding: var(--aeth-space-3) var(--aeth-space-4);
+  background-color: var(--aeth-color-primary);
+  border: var(--aeth-border-width) solid var(--aeth-color-secondary);
+  border-radius: var(--aeth-border-radius-md);
+  color: var(--aeth-color-text-base);
+  transition: border-color var(--aeth-transition-duration) var(--aeth-transition-timing), box-shadow var(--aeth-transition-duration) var(--aeth-transition-timing);
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: var(--aeth-color-accent-primary);
+  box-shadow: var(--aeth-shadow-glow-primary);
+}
+
+/* Conditional Styling with :has() for validation */
+.form__group:has(input[aria-invalid="true"]) {
+  border-left: 3px solid var(--aeth-color-accent-negative);
+  background-color: hsla(var(--aeth-color-accent-negative-hsl), 0.1);
+}
+
+.form__group:has(input[aria-invalid="true"]) .form__label {
+  color: var(--aeth-color-accent-negative);
+}
+
+.form__error-text {
+    display: none;
+    margin-top: var(--aeth-space-2);
+    font-size: var(--aeth-font-size-sm);
+    color: var(--aeth-color-accent-negative);
+}
+
+.form__group:has(input[aria-invalid="true"]) .form__error-text {
+    display: block;
+}
+
+/* Aetherium Modal Component */
+/* NOTE: This component requires JavaScript to handle opening/closing, focus trapping, and returning focus. */
+
+.modal {
+  display: none; /* Hidden by default, shown with JS */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: hsla(var(--aeth-color-primary-hsl), 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.modal[aria-hidden="false"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal__dialog {
+  position: relative;
+  background-color: var(--aeth-color-secondary);
+  padding: var(--aeth-space-6);
+  border: var(--aeth-border-width) solid var(--aeth-color-accent-secondary);
+  border-radius: var(--aeth-border-radius-lg);
+  box-shadow: var(--aeth-shadow-lg), var(--aeth-shadow-glow-secondary);
+  max-width: 600px;
+  width: 90%;
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--aeth-space-4);
+}
+
+.modal__title {
+  font-size: var(--aeth-font-size-xl);
+  margin-bottom: 0;
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  color: var(--aeth-color-text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.modal__close:hover {
+  color: var(--aeth-color-text-base);
+}
+
+/* Aetherium Navigation Component */
+
+.nav {
+  display: flex;
+  align-items: center;
+  padding: var(--aeth-space-4) 0;
+  border-bottom: var(--aeth-border-width) solid var(--aeth-color-secondary);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--aeth-space-5);
+}
+
+.nav__item {
+  margin: 0;
+}
+
+.nav__link {
+  color: var(--aeth-color-text-muted);
+  text-decoration: none;
+  font-weight: var(--aeth-font-weight-bold);
+  transition: color var(--aeth-transition-duration) var(--aeth-transition-timing);
+}
+
+.nav__link:hover,
+.nav__link:focus,
+.nav__link[aria-current="page"] {
+  color: var(--aeth-color-text-base);
+}
+
+.nav__link[aria-current="page"] {
+    text-shadow: var(--aeth-shadow-glow-primary);
+}
+
+/* "Skip to main content" link for accessibility */
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: -999;
+}
+
+.skip-to-content:focus {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    background: var(--aeth-color-secondary);
+    color: var(--aeth-color-text-base);
+    padding: var(--aeth-space-4);
+    z-index: 1001;
+    width: auto;
+    height: auto;
+    clip: auto;
+}

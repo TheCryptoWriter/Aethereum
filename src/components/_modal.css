@@ -1,0 +1,59 @@
+
+/* Aetherium Modal Component */
+/* NOTE: This component requires JavaScript to handle opening/closing, focus trapping, and returning focus. */
+
+.modal {
+  display: none; /* Hidden by default, shown with JS */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: hsla(var(--aeth-color-primary-hsl), 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.modal[aria-hidden="false"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal__dialog {
+  position: relative;
+  background-color: var(--aeth-color-secondary);
+  padding: var(--aeth-space-6);
+  border: var(--aeth-border-width) solid var(--aeth-color-accent-secondary);
+  border-radius: var(--aeth-border-radius-lg);
+  box-shadow: var(--aeth-shadow-lg), var(--aeth-shadow-glow-secondary);
+  max-width: 600px;
+  width: 90%;
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--aeth-space-4);
+}
+
+.modal__title {
+  font-size: var(--aeth-font-size-xl);
+  margin-bottom: 0;
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  color: var(--aeth-color-text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.modal__close:hover {
+  color: var(--aeth-color-text-base);
+}

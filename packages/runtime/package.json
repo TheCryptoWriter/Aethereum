@@ -1,0 +1,16 @@
+{
+  "name": "@quantum/runtime",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@quantum/signals": "1.0.0"
+  },
+  "devDependencies": {
+    "vite": "^2.9.9",
+    "typescript": "^4.7.4"
+  }
+}

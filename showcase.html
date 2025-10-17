@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Showcase - Aetherium & Quantum</title>
+    <link rel="stylesheet" href="src/dist/aetherium.css">
+    <script src="packages/runtime/dist/index.umd.js" defer></script>
+    <script type="module" src="packages/core/dist/index.es.js"></script>
+</head>
+<body class="bg-primary text-base">
+
+    <header class="container mx-auto p-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-accent-primary"><a href="index.html">Aetherium</a></h1>
+        <nav>
+            <a href="index.html" class="nav__link">Home</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 mt-16">
+        <section class="text-center mb-16">
+            <h2 class="text-5xl font-bold mb-4">Component Showcase</h2>
+            <p class="text-lg text-muted">Interactive components built with Quantum.js and styled with Aetherium CSS.</p>
+        </section>
+
+        <!-- Modal Showcase -->
+        <section class="mb-16 card" q-data="{ isModalOpen: false }">
+            <h3 class="text-2xl font-bold mb-4">Modal Component</h3>
+            <p class="mb-4">A fully accessible modal component with focus trapping.</p>
+            <button class="btn" @click="isModalOpen = true">Open Modal</button>
+
+            <aeth-modal :open="isModalOpen" @aeth-close="isModalOpen = false" heading="Aetherium Modal">
+                <p>This modal is a Web Component powered by Quantum.js. It traps focus and can be closed with the Escape key.</p>
+                <div slot="footer">
+                    <button class="btn btn--secondary" @click="isModalOpen = false">Close</button>
+                </div>
+            </aeth-modal>
+        </section>
+
+        <!-- Tabs Showcase -->
+        <section class="mb-16 card">
+            <h3 class="text-2xl font-bold mb-4">Tabs Component</h3>
+            <aeth-tabs>
+                <aeth-tab slot="tab">Tab 1</aeth-tab>
+                <aeth-tab slot="tab">Tab 2</aeth-tab>
+                <aeth-tab slot="tab">Tab 3</aeth-tab>
+
+                <aeth-tab-panel slot="panel">Content for the first tab.</aeth-tab-panel>
+                <aeth-tab-panel slot="panel">Content for the second tab.</aeth-tab-panel>
+                <aeth-tab-panel slot="panel">Content for the third tab.</aeth-tab-panel>
+            </aeth-tabs>
+        </section>
+
+        <!-- Holo Card Showcase -->
+        <section class="mb-16">
+            <h3 class="text-2xl font-bold mb-4 text-center">Holo Card</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <aeth-holo-card image-src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80" tilt-effect="true">
+                    <h4 slot="title" class="text-3xl font-bold">Holographic Card</h4>
+                    <p slot="content" class="text-muted">This card has a 3D tilt effect that responds to mouse movement.</p>
+                </aeth-holo-card>
+                <aeth-glitch-text text="Cyberpunk Glitch" trigger="hover" class="text-4xl font-bold flex items-center justify-center"></aeth-glitch-text>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
