@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Landing Page - Aetherium</title>
+    <link rel="stylesheet" href="src/dist/aetherium.css">
+    <script src="packages/runtime/dist/index.umd.js" defer></script>
+    <script type="module" src="packages/core/dist/index.es.js"></script>
+</head>
+<body class="bg-primary text-base">
+
+    <header class="container mx-auto p-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-accent-primary"><a href="index.html">Aetherium Products</a></h1>
+        <nav>
+            <a href="index.html" class="nav__link">Home</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 mt-16">
+        <section class="text-center mb-16">
+            <h2 class="text-5xl font-bold mb-4">The Future of Innovation is Here</h2>
+            <p class="text-lg text-muted mb-8">Discover a product that will change the way you work, create, and collaborate.</p>
+            <a href="#" class="btn btn--primary btn--lg">Get Started Now</a>
+        </section>
+
+        <section class="grid md:grid-cols-3 gap-8 mb-16">
+            <aeth-holo-card image-src="https://images.unsplash.com/photo-1554629947-334ff61d85dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" tilt-effect="true">
+                <h4 slot="title" class="text-2xl font-bold">Seamless Integration</h4>
+                <p slot="content" class="text-muted">Integrate with all your favorite tools and platforms effortlessly.</p>
+            </aeth-holo-card>
+            <aeth-holo-card image-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" tilt-effect="true">
+                <h4 slot="title" class="text-2xl font-bold">Blazing Fast Performance</h4>
+                <p slot="content" class="text-muted">Experience unparalleled speed and responsiveness.</p>
+            </aeth-holo-card>
+            <aeth-holo-card image-src="https://images.unsplash.com/photo-1484242857719-4b9144542727?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" tilt-effect="true">
+                <h4 slot="title" class="text-2xl font-bold">Beautifully Designed</h4>
+                <p slot="content" class="text-muted">A stunning user interface that is both intuitive and inspiring.</p>
+            </aeth-holo-card>
+        </section>
+
+        <section class="text-center mt-32">
+            <h2 class="text-4xl font-bold mb-4">Ready to Dive In?</h2>
+            <p class="text-lg text-muted mb-8">Join thousands of satisfied customers and revolutionize your workflow today.</p>
+            <a href="#" class="btn btn--secondary btn--lg">Learn More</a>
+        </section>
+    </main>
+
+</body>
+</html>
