@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Landing Page - Aetherium</title>
+    <link rel="stylesheet" href="src/dist/aetherium.css">
+    <script src="packages/runtime/dist/index.umd.js" defer></script>
+    <script type="module" src="packages/core/dist/index.es.js"></script>
+</head>
+<body class="bg-primary text-base">
+
+    <div q-data="{ isModalOpen: false }">
+        <header class="container mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-accent-primary"><a href="index.html">Aetherium SaaS</a></h1>
+            <nav>
+                <a href="index.html" class="nav__link">Home</a>
+            </nav>
+        </header>
+
+        <main class="container mx-auto p-4 mt-16">
+            <section class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-4">The Ultimate Solution for Your Business</h2>
+                <p class="text-lg text-muted mb-8">Streamline your workflow, boost productivity, and drive growth with our cutting-edge SaaS platform.</p>
+                <button @click="isModalOpen = true" class="btn btn--primary btn--lg">Get Started Free</button>
+            </section>
+
+            <section class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="card">
+                    <h3 class="card__header text-accent-secondary">Basic</h3>
+                    <p class="text-4xl font-bold mb-4">$10<span class="text-lg text-muted">/mo</span></p>
+                    <ul class="text-left mb-8 space-y-2">
+                        <li>Feature 1</li>
+                        <li>Feature 2</li>
+                        <li>Feature 3</li>
+                    </ul>
+                    <button @click="isModalOpen = true" class="btn btn--outline w-full">Choose Plan</button>
+                </div>
+                <div class="card border-2 border-accent-primary">
+                    <h3 class="card__header text-accent-primary">Pro</h3>
+                    <p class="text-4xl font-bold mb-4">$25<span class="text-lg text-muted">/mo</span></p>
+                    <ul class="text-left mb-8 space-y-2">
+                        <li>All Basic Features</li>
+                        <li>Feature 4</li>
+                        <li>Feature 5</li>
+                    </ul>
+                    <button @click="isModalOpen = true" class="btn btn--primary w-full">Choose Plan</button>
+                </div>
+                <div class="card">
+                    <h3 class="card__header text-accent-secondary">Enterprise</h3>
+                    <p class="text-4xl font-bold mb-4">Contact Us</p>
+                    <ul class="text-left mb-8 space-y-2">
+                        <li>All Pro Features</li>
+                        <li>Dedicated Support</li>
+                        <li>Custom Integrations</li>
+                    </ul>
+                    <button @click="isModalOpen = true" class="btn btn--outline w-full">Contact Us</button>
+                </div>
+            </section>
+
+            <aeth-modal :open="isModalOpen" @aeth-close="isModalOpen = false" heading="Get Started with Aetherium">
+                <form>
+                    <div class="mb-4">
+                        <label for="email" class="block mb-2">Email Address</label>
+                        <input type="email" id="email" class="input w-full" placeholder="you@example.com">
+                    </div>
+                    <p>Sign up now for a free 14-day trial. No credit card required.</p>
+                </form>
+                <div slot="footer">
+                    <button class="btn btn--secondary" @click="isModalOpen = false">Close</button>
+                    <button class="btn btn--primary">Sign Up</button>
+                </div>
+            </aeth-modal>
+        </main>
+    </div>
+
+</body>
+</html>
